@@ -1,0 +1,3245 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Green Fusion — Discovery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --g: #3ad99f;
+        --gl: #cdfbe4;
+        --gx: #effdf5;
+        --dk: #062726;
+        --deep: #031918;
+        --grey: #9bb0a5;
+        --sun: #eb5d38;
+        --teal: #00bca4;
+        --f: "Source Sans 3", system-ui, sans-serif;
+
+        /* 3D Dashboard Colors */
+        --gf-dark: #0f172a;
+        --alert: #ef4444;
+        --warning: #f59e0b;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--f);
+        background: var(--deep);
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* ── STICKY NAV ────────────────────────────── */
+      .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 48px;
+        height: 56px;
+        background: rgba(3, 25, 24, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        transition: background 0.3s;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--g);
+      }
+      .nav-brand {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--g);
+        letter-spacing: 0.01em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 0;
+      }
+      .nav-link {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        padding: 0 16px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .nav-link:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .nav-link.active {
+        color: var(--g);
+        border-bottom-color: var(--g);
+      }
+      .nav-daniel {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.02em;
+      }
+
+      /* ── SECTIONS ──────────────────────────────── */
+      section {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ── SHARED TYPOGRAPHY ─────────────────────── */
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--g);
+        margin-bottom: 14px;
+        display: block;
+      }
+      .eyebrow-sun {
+        color: var(--sun);
+      }
+      .h1 {
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.025em;
+      }
+      .h2 {
+        font-size: 48px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .h3 {
+        font-size: 32px;
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .h4 {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .body-lg {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .body-md {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .body-sm {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .accent {
+        color: var(--g);
+      }
+      .accent-sun {
+        color: var(--sun);
+      }
+
+      /* ── BG GLOW (reusable) ────────────────────── */
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          var(--glow-c, rgba(58, 217, 159, 0.12)) 0%,
+          transparent 70%
+        );
+      }
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SECTION 1 — HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      #hero {
+        background: linear-gradient(
+          150deg,
+          #031918 0%,
+          #072d2a 55%,
+          #0a3d38 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 120px 80px 64px;
+      }
+      .hero-glow1 {
+        width: 800px;
+        height: 800px;
+        top: -200px;
+        right: -200px;
+        --glow-c: rgba(58, 217, 159, 0.1);
+      }
+      .hero-glow2 {
+        width: 500px;
+        height: 500px;
+        bottom: 0;
+        left: -100px;
+        --glow-c: rgba(0, 188, 164, 0.07);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-pre {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .hero-pre-line {
+        width: 32px;
+        height: 2px;
+        background: var(--g);
+      }
+      .hero-pre-text {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--g);
+      }
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: relative;
+        z-index: 1;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .hero-stat {
+        padding: 24px 32px;
+        text-align: center;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .hero-stat:last-child {
+        border-right: none;
+      }
+      .stat-n {
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--g);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .stat-l {
+        font-size: 13px;
+        color: var(--grey);
+        margin-top: 6px;
+      }
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SECTION 2 — JOURNEY (INTEGRATED 3D)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      #journey {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--deep);
+      }
+      .j-top {
+        padding: 80px 80px 32px;
+        position: relative;
+        z-index: 2;
+      }
+      .j-top-inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .j-body {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        position: relative;
+        z-index: 2;
+        min-height: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* 3D Canvas Area */
+      #canvas-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0f172a; /* Dynamischer Hintergrund im Skript */
+      }
+      #canvas-container canvas {
+        display: block;
+        outline: none;
+        cursor: grab;
+      }
+      #canvas-container canvas:active {
+        cursor: grabbing;
+      }
+
+      /* Floating UI elements overlaying 3D */
+      .canvas-overlay {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 4;
+      }
+      .canvas-overlay.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .canvas-overlay.hide {
+        transform: translateY(10px) scale(0.95);
+        opacity: 0;
+      }
+
+      /* Penalty Warning */
+      .penalty-tag {
+        background: rgba(220, 38, 38, 0.95);
+        color: white;
+        border: 2px solid #fecaca;
+        box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: 0.05em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .penalty-tag::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 6px 6px 0;
+        border-style: solid;
+        border-color: rgba(220, 38, 38, 0.95) transparent transparent
+          transparent;
+      }
+
+      /* Virtual Graph on Wall */
+      .virtual-graph {
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+        width: 180px;
+        color: white;
+      }
+      .vg-title {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #94a3b8;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .vg-value {
+        font-size: 24px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        line-height: 1;
+      }
+      .vg-value.red {
+        color: #ef4444;
+      }
+      .vg-value.green {
+        color: #10b981;
+      }
+
+      .vg-chart {
+        height: 40px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      .vg-bar {
+        position: absolute;
+        bottom: 0;
+        width: 8px;
+        border-radius: 4px 4px 0 0;
+        transition:
+          height 0.8s ease-in-out,
+          background 0.5s;
+      }
+
+      /* 2D Dashboard (Overlay in 3D Canvas) */
+      #dashboard-ui {
+        position: absolute;
+        left: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 340px;
+        pointer-events: auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 1);
+        border-radius: 20px;
+        padding: 24px;
+        opacity: 0;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.15);
+        z-index: 5;
+        color: var(--gf-dark);
+        font-family: var(--f);
+      }
+      #dashboard-ui.show {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+      #dashboard-ui.hide {
+        transform: translateY(-50%) translateX(-20px);
+        pointer-events: none;
+      }
+
+      .dash-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 12px;
+      }
+      .dash-title {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #64748b;
+      }
+      .dash-status {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .status-critical {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+      .status-opt {
+        background: #dcfce7;
+        color: #059669;
+        border: 1px solid #bbf7d0;
+      }
+
+      /* Alert Boxes */
+      .dash-alert {
+        padding: 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 12px;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .alert-critical {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+      }
+      .alert-opt {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+      }
+      .dash-alert strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+        font-weight: 800;
+      }
+
+      /* Interactive Buttons inside Optimization */
+      .dash-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .dash-btn {
+        flex: 1;
+        padding: 8px 0;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+      .dash-btn-outline {
+        background: transparent;
+        border: 1px solid #cbd5e1;
+        color: #64748b;
+      }
+      .dash-btn-outline:hover {
+        background: #f1f5f9;
+        color: #334155;
+      }
+      .dash-btn-fill {
+        background: #10b981;
+        border: 1px solid #10b981;
+        color: #fff;
+      }
+      .dash-btn-fill:hover {
+        background: #059669;
+        border-color: #059669;
+      }
+
+      /* Dynamic Blocks */
+      .state-block {
+        display: none;
+      }
+      .state-block.active {
+        display: block;
+      }
+
+      /* SVG Curve Chart */
+      .dash-chart-wrapper {
+        height: 60px;
+        position: relative;
+        margin-top: 10px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .dash-chart-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .chart-line {
+        fill: none;
+        stroke-width: 3;
+        transition:
+          d 1s ease-in-out,
+          stroke 0.5s;
+      }
+      .chart-area {
+        transition:
+          d 1s ease-in-out,
+          fill 0.5s;
+      }
+
+      /* Navigation (Unten) */
+      #snav {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(226, 232, 240, 1);
+        border-radius: 60px;
+        padding: 6px 8px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+        z-index: 5;
+      }
+      .sb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 50px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #64748b;
+        transition: all 0.3s;
+      }
+      .sb:hover {
+        color: var(--gf-dark);
+        background: #f1f5f9;
+      }
+      .sb.on {
+        background: #f1f5f9;
+        color: var(--gf-dark);
+        box-shadow: inset 0 0 0 1px #e2e8f0;
+      }
+      .sb-d {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+        box-shadow: 0 0 8px currentColor;
+      }
+
+      .mouse-hint {
+        position: absolute;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        pointer-events: none;
+        opacity: 0.6;
+        z-index: 5;
+      }
+
+      /* Journey Detail Panel (Right) */
+      .j-detail {
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 40px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: rgba(3, 25, 24, 0.8);
+        backdrop-filter: blur(8px);
+        overflow-y: auto;
+      }
+      .j-info {
+        opacity: 0;
+        transition: opacity 0.35s;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        height: auto;
+        min-height: 100%;
+      }
+      .j-info.show {
+        opacity: 1;
+      }
+      .j-info-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .j-info-badge {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(58, 217, 159, 0.15);
+        color: var(--g);
+        border: 1px solid rgba(58, 217, 159, 0.3);
+      }
+      .j-info-name {
+        font-size: 28px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: 6px;
+      }
+      .j-info-feel {
+        font-size: 14px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 12px;
+        margin-bottom: 24px;
+      }
+      .j-info-feel strong {
+        color: #fff;
+        font-weight: 700;
+      }
+      .j-li {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.55;
+        padding-left: 18px;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .j-li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--dot-color, var(--g));
+        box-shadow: 0 0 8px var(--dot-color, var(--g));
+      }
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CASE SECTIONS (shared)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      .case-section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 100px 80px;
+      }
+      .case-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .case-visual {
+        position: relative;
+      }
+
+      .problem-bg {
+        background: linear-gradient(
+          140deg,
+          #110808 0%,
+          #1a0e06 50%,
+          #0c1a19 100%
+        );
+      }
+      .fernwaerme-bg {
+        background: linear-gradient(
+          140deg,
+          #0f0e06 0%,
+          #1a1408 50%,
+          #0a1e1c 100%
+        );
+      }
+      .sektor-bg {
+        background: linear-gradient(
+          140deg,
+          #040e1a 0%,
+          #051824 50%,
+          #062726 100%
+        );
+      }
+
+      .vis-block {
+        border-radius: 20px;
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+      }
+      .vis-block-sun {
+        background: rgba(235, 93, 56, 0.05);
+        border: 1px solid rgba(235, 93, 56, 0.2);
+      }
+      .vis-block-green {
+        background: rgba(58, 217, 159, 0.06);
+        border: 1px solid rgba(58, 217, 159, 0.2);
+      }
+      .vis-block-teal {
+        background: rgba(0, 188, 164, 0.05);
+        border: 1px solid rgba(0, 188, 164, 0.2);
+      }
+
+      .big-number {
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--g);
+      }
+      .big-number-sun {
+        color: var(--sun);
+      }
+
+      .prob-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .prob-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: rgba(235, 93, 56, 0.05);
+        border: 1px solid rgba(235, 93, 56, 0.12);
+      }
+      .prob-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .prob-text {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+      }
+
+      .sol-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .sol-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: rgba(58, 217, 159, 0.05);
+        border: 1px solid rgba(58, 217, 159, 0.15);
+      }
+      .sol-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .sol-text {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+      }
+
+      .quote-block {
+        border-left: 3px solid var(--g);
+        padding: 16px 20px;
+        background: rgba(58, 217, 159, 0.05);
+        border-radius: 0 14px 14px 0;
+        margin-top: 24px;
+      }
+      .quote-body {
+        font-size: 15px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.7;
+      }
+      .quote-by {
+        font-size: 12px;
+        color: var(--grey);
+        margin-top: 8px;
+        font-weight: 600;
+      }
+
+      .sbar-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .sbar-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .sbar-lbl {
+        font-size: 13px;
+        color: var(--grey);
+        min-width: 100px;
+        text-align: right;
+      }
+      .sbar-track {
+        flex: 1;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .sbar-fill {
+        height: 100%;
+        border-radius: 5px;
+        transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .sbar-fill-0 {
+        width: 0;
+      }
+      .sbar-pct {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--g);
+        min-width: 40px;
+      }
+
+      .sektor-flow {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 32px 0;
+      }
+      .sf-node {
+        flex: 1;
+        text-align: center;
+        padding: 20px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(0, 188, 164, 0.2);
+        border-radius: 16px;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .sf-node:hover {
+        background: rgba(0, 188, 164, 0.08);
+        border-color: rgba(0, 188, 164, 0.4);
+      }
+      .sf-arrow {
+        font-size: 20px;
+        color: rgba(0, 188, 164, 0.5);
+        flex-shrink: 0;
+        margin: 0 8px;
+        padding-top: 4px;
+      }
+      .sf-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+      .sf-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .sf-val {
+        font-size: 12px;
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .sektor-glow {
+        --glow-c: rgba(0, 188, 164, 0.1);
+        width: 600px;
+        height: 600px;
+        top: -100px;
+        right: -100px;
+      }
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SECTION — ZUSAMMENARBEIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      #collab {
+        min-height: auto;
+        padding: 100px 80px;
+        background: linear-gradient(180deg, #031918 0%, #041f1d 100%);
+      }
+      .collab-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .collab-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 28px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .collab-card:hover {
+        border-color: rgba(58, 217, 159, 0.2);
+        background: rgba(58, 217, 159, 0.04);
+      }
+      .collab-num {
+        font-size: 42px;
+        font-weight: 900;
+        color: rgba(58, 217, 159, 0.2);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      .collab-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .collab-body {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+      }
+      .price-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 48px;
+      }
+      .price-card {
+        padding: 28px 32px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .price-card.featured {
+        border-color: rgba(58, 217, 159, 0.3);
+        background: rgba(58, 217, 159, 0.06);
+      }
+      .price-tag {
+        font-size: 36px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+      }
+      .price-tag span {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--grey);
+      }
+      .price-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--g);
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SECTION — CTA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+      #cta {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px;
+        background: linear-gradient(
+          160deg,
+          #031918 0%,
+          #072d2b 60%,
+          #0a3d38 100%
+        );
+        position: relative;
+      }
+      .cta-glow {
+        --glow-c: rgba(58, 217, 159, 0.12);
+        width: 800px;
+        height: 800px;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .cta-content {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+      }
+      .cta-steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        margin-top: 48px;
+        text-align: left;
+      }
+      .cta-step {
+        padding: 24px 28px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .cta-step.hi {
+        border-color: rgba(58, 217, 159, 0.3);
+        background: rgba(58, 217, 159, 0.07);
+      }
+      .cta-step-n {
+        font-size: 40px;
+        font-weight: 900;
+        color: rgba(58, 217, 159, 0.25);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      .cta-step.hi .cta-step-n {
+        color: var(--g);
+      }
+      .cta-step-t {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .cta-step-b {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.55;
+      }
+      .coach-bar {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: rgba(58, 217, 159, 0.06);
+        border: 1px solid rgba(58, 217, 159, 0.15);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-top: 32px;
+        text-align: left;
+      }
+      .coach-lbl {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--g);
+        white-space: nowrap;
+        padding-top: 2px;
+        min-width: 52px;
+      }
+      .coach-txt {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+
+      /* ── SCROLL REVEAL ─────────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-d1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-d2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-d3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-d4 {
+        transition-delay: 0.4s;
+      }
+
+      /* ── SCROLL PROGRESS (right rail) ─────────── */
+      .scroll-rail {
+        position: fixed;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 50;
+      }
+      .rail-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .rail-dot.active {
+        background: var(--g);
+        height: 20px;
+      }
+
+      /* Weather UI */
+      #weather-ui {
+        position: absolute;
+        top: 32px;
+        right: 40px;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 16px 20px;
+        color: white;
+        z-index: 5;
+        font-family: var(--f);
+        text-align: right;
+        pointer-events: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .weather-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: #94a3b8;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .weather-row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+      .weather-time {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .weather-temp {
+        font-size: 24px;
+        font-weight: 300;
+      }
+    </style>
+
+    <!-- Import Maps für Three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ── STICKY NAV ── -->
+    <nav class="site-nav">
+      <div class="nav-logo">
+        <div class="nav-dot"></div>
+        <span class="nav-brand">Green Fusion</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link active" onclick="scrollToSec('#hero')">Start</a>
+        <a class="nav-link" onclick="scrollToSec('#journey')">Discovery</a>
+        <a class="nav-link" onclick="scrollToSec('#case-monitoring')"
+          >Monitoring</a
+        >
+        <a class="nav-link" onclick="scrollToSec('#case-fernwaerme')"
+          >Fernwärme</a
+        >
+        <a class="nav-link" onclick="scrollToSec('#case-sektor')"
+          >Sektorkopplung</a
+        >
+        <a class="nav-link" onclick="scrollToSec('#collab')">Zusammenarbeit</a>
+      </div>
+      <span class="nav-daniel">Daniel Lizardo · Stuttgart</span>
+    </nav>
+
+    <!-- ── SCROLL RAIL ── -->
+    <div class="scroll-rail" id="scrollRail"></div>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 1 — HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="hero">
+      <div class="glow hero-glow1"></div>
+      <div class="glow hero-glow2"></div>
+      <div class="hero-content">
+        <div class="hero-pre reveal">
+          <div class="hero-pre-line"></div>
+          <span class="hero-pre-text">Discovery · Erstkontakt</span>
+        </div>
+        <h1 class="h1 reveal reveal-d1">
+          Der digitale<br />Heizungskeller,<br />
+          <span class="accent">der mehr kann.</span>
+        </h1>
+        <p
+          class="body-lg reveal reveal-d2"
+          style="max-width: 560px; margin-top: 24px"
+        >
+          Wir verbinden Ihre Heizungsanlagen digital — optimieren von der Ferne
+          und sorgen dafür, dass Probleme auffallen, bevor der Mieter anruft.
+        </p>
+      </div>
+      <div class="hero-stats reveal reveal-d3">
+        <div class="hero-stat">
+          <div class="stat-n">175+</div>
+          <div class="stat-l">Kunden</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-n">4.000+</div>
+          <div class="stat-l">Anlagen live</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-n">100+</div>
+          <div class="stat-l">Mitarbeitende</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-n">#1</div>
+          <div class="stat-l">laut GdW 2024</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 2 — JOURNEY (INTEGRATED 3D)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="journey">
+      <div class="j-top">
+        <div class="j-top-inner">
+          <div>
+            <span class="eyebrow">Wo stehen Sie heute?</span>
+            <h2 class="h3">
+              Die Reise zum <span class="accent">smarten Gebäude.</span>
+            </h2>
+            <p class="body-md" style="max-width: 460px; margin-top: 10px">
+              Klicken Sie sich durch die Stufen und entdecken Sie den Mehrwert
+              von Green Fusion in Echtzeit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="j-body">
+        <!-- 3D Canvas Area (Left) -->
+        <div id="canvas-container">
+          <!-- Floating UI Overlays for 3D elements -->
+          <div
+            id="ui-penalty"
+            class="canvas-overlay hide"
+            style="top: 45%; left: 35%"
+          >
+            <div class="penalty-tag">⚠️ &gt; 55 °C !</div>
+          </div>
+
+          <div
+            id="ui-peak"
+            class="canvas-overlay hide"
+            style="top: 15%; right: 10%"
+          >
+            <div class="virtual-graph">
+              <div class="vg-title">
+                <span>Anschlussleistung</span>
+                <span id="vg-label" style="color: #ef4444">PEAK 293 kW</span>
+              </div>
+              <div class="vg-value red" id="vg-val" style="font-size: 20px">
+                Teurer Grundpreis
+              </div>
+              <div class="vg-chart">
+                <div
+                  class="vg-bar"
+                  style="left: 0%; height: 30%; background: #475569"
+                ></div>
+                <div
+                  class="vg-bar"
+                  style="left: 15%; height: 45%; background: #475569"
+                ></div>
+                <div
+                  class="vg-bar"
+                  style="left: 30%; height: 20%; background: #475569"
+                ></div>
+                <div
+                  class="vg-bar"
+                  style="left: 45%; height: 60%; background: #475569"
+                ></div>
+                <div
+                  class="vg-bar"
+                  style="left: 60%; height: 80%; background: #475569"
+                ></div>
+                <div
+                  class="vg-bar vg-peak-bar"
+                  style="left: 75%; height: 100%; background: #ef4444"
+                ></div>
+                <div
+                  class="vg-bar"
+                  style="left: 90%; height: 40%; background: #475569"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2D Dashboard Overlay inside Canvas -->
+          <div id="dashboard-ui" class="hide">
+            <!-- State 1: STATUS QUO -->
+            <div id="state-alarm" class="state-block">
+              <div class="dash-header">
+                <div class="dash-title">Status Quo</div>
+                <div class="dash-status status-critical">Ineffizient</div>
+              </div>
+              <div class="dash-alert alert-critical">
+                <strong>❌ Teurer Energieverlust</strong>
+                <span
+                  >Das Rücklauf-Rohr ist glühend heiß. Unverbrauchte Fernwärme
+                  wandert direkt zurück ins Stadtnetz. Zähler sind blind.</span
+                >
+              </div>
+            </div>
+
+            <!-- State 2: INSTALLATION -->
+            <div id="state-opt" class="state-block">
+              <div class="dash-header">
+                <div class="dash-title">Hardware-Setup</div>
+                <div
+                  class="dash-status status-opt"
+                  style="
+                    background: #e0f2fe;
+                    color: #0284c7;
+                    border-color: #bae6fd;
+                  "
+                >
+                  Line Aktiv
+                </div>
+              </div>
+              <div
+                class="dash-alert alert-opt"
+                style="
+                  background: #f0f9ff;
+                  border-color: #bae6fd;
+                  color: #075985;
+                "
+              >
+                <strong>🔌 API-Verknüpfung aktiv</strong>
+                <span
+                  >Wärmemengenzähler senden nun verschlüsselte Echtzeit-Daten
+                  über Vodafone an die Cloud.</span
+                >
+              </div>
+            </div>
+
+            <!-- State 3: DANACH -->
+            <div id="state-future" class="state-block">
+              <div class="dash-header">
+                <div class="dash-title">Heizungs-Copilot</div>
+                <div class="dash-status status-opt">Optimiert</div>
+              </div>
+              <div class="dash-alert alert-opt">
+                <strong>✅ 16,5 % Energieeinsparung</strong>
+                <span
+                  >Vorlauf pulsiert intelligent. Rücklauftemperatur massiv
+                  gesenkt (kühl/blau). Hitze bleibt im Gebäude.</span
+                >
+              </div>
+            </div>
+
+            <!-- Geteilte Kurve -->
+            <div class="dash-chart-wrapper">
+              <svg
+                class="dash-chart-svg"
+                viewBox="0 0 100 40"
+                preserveAspectRatio="none"
+              >
+                <path
+                  id="chart-area"
+                  class="chart-area"
+                  d=""
+                  fill="rgba(239, 68, 68, 0.15)"
+                />
+                <path
+                  id="chart-line"
+                  class="chart-line"
+                  d=""
+                  stroke="#ef4444"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3D Navigation Controls -->
+          <div id="snav"></div>
+
+          <!-- Weather UI -->
+          <div id="weather-ui">
+            <div class="weather-date" id="w-date">Mittwoch, 10. Januar</div>
+            <div class="weather-row">
+              <span class="weather-time" id="w-time">20:32</span>
+              <span class="weather-temp" id="w-temp">-5°C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Detail Panel -->
+        <div class="j-detail">
+          <div class="j-info" id="jInfo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 3 — FALL: KEIN MONITORING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="case-monitoring" class="case-section problem-bg">
+      <div
+        class="glow"
+        style="
+          --glow-c: rgba(235, 93, 56, 0.07);
+          width: 600px;
+          height: 600px;
+          top: -100px;
+          right: -100px;
+        "
+      ></div>
+      <div class="case-split reveal">
+        <div>
+          <span class="eyebrow eyebrow-sun">Fall 1 — häufigster Case</span>
+          <h2 class="h3" style="margin-bottom: 16px">
+            Der Mieter ist<br /><span class="accent-sun"
+              >Ihr einziger Sensor.</span
+            >
+          </h2>
+          <p class="body-lg" style="margin-bottom: 32px">
+            Was gerade bei den meisten passiert — bevor wir ins Gespräch kommen.
+          </p>
+          <div class="prob-list">
+            <div class="prob-item">
+              <span class="prob-icon">🔇</span
+              ><span class="prob-text"
+                >Wartung kommt 1–2× im Jahr. Danach: Stille.</span
+              >
+            </div>
+            <div class="prob-item">
+              <span class="prob-icon">📞</span
+              ><span class="prob-text"
+                >Ausfälle werden erst entdeckt, wenn der Mieter anruft.</span
+              >
+            </div>
+            <div class="prob-item">
+              <span class="prob-icon">❓</span
+              ><span class="prob-text"
+                >Energieverbrauch? Effizienz? Alles Bauchgefühl.</span
+              >
+            </div>
+          </div>
+          <div
+            class="quote-block"
+            style="
+              border-color: var(--sun);
+              background: rgba(235, 93, 56, 0.05);
+            "
+          >
+            <div class="quote-body">
+              „Unser Sensor heute ist der Mieter — der ruft gepisst an und sagt:
+              Hey, ich habe kalt."
+            </div>
+            <div class="quote-by">
+              Echte Kundenaussage · Wohnungsgenossenschaft
+            </div>
+          </div>
+        </div>
+        <div class="case-visual">
+          <div class="vis-block vis-block-green" style="margin-bottom: 16px">
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--g);
+                margin-bottom: 16px;
+              "
+            >
+              Was sich ändert
+            </div>
+            <div class="sol-list">
+              <div class="sol-item">
+                <span class="sol-icon">📡</span
+                ><span class="sol-text">Alle Anlagen live im Dashboard</span>
+              </div>
+              <div class="sol-item">
+                <span class="sol-icon">🔔</span
+                ><span class="sol-text">Alarm bevor der Mieter anruft</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+            <div
+              class="vis-block vis-block-green"
+              style="text-align: center; padding: 24px"
+            >
+              <div class="big-number">
+                16<span style="font-size: 36px">%</span>
+              </div>
+              <div class="body-sm" style="margin-top: 6px">
+                Ø Einsparung Gas
+              </div>
+            </div>
+            <div
+              class="vis-block vis-block-sun"
+              style="text-align: center; padding: 24px"
+            >
+              <div class="big-number big-number-sun">
+                64<span style="font-size: 36px">%</span>
+              </div>
+              <div class="body-sm" style="margin-top: 6px">
+                Anlagen laufen ineffizient
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 4 — FALL: FERNWÄRME / SUCCESS STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="case-fernwaerme" class="case-section fernwaerme-bg">
+      <div
+        class="glow"
+        style="
+          --glow-c: rgba(186, 117, 23, 0.08);
+          width: 500px;
+          height: 500px;
+          bottom: -100px;
+          left: -100px;
+        "
+      ></div>
+      <div class="case-split reveal">
+        <div class="case-visual">
+          <div
+            class="vis-block"
+            style="
+              background: rgba(255, 255, 255, 0.02);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              margin-bottom: 16px;
+              padding: 28px 32px;
+            "
+          >
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--grey);
+                margin-bottom: 20px;
+              "
+            >
+              Key Facts: WSL Wohnen & Service Leipzig GmbH
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                margin-bottom: 16px;
+              "
+            >
+              <div>
+                <div style="font-size: 18px; font-weight: 700; color: #fff">
+                  27
+                </div>
+                <div class="body-sm" style="margin-top: 2px">
+                  Wohneinheiten im 50er Jahre Bau
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 18px; font-weight: 700; color: #fff">
+                  1.062 m²
+                </div>
+                <div class="body-sm" style="margin-top: 2px">
+                  Beheizte Wohnfläche
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 18px; font-weight: 700; color: #fff">
+                  90 kW
+                </div>
+                <div class="body-sm" style="margin-top: 2px">
+                  Fernwärme Anschlussleistung
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 18px; font-weight: 700; color: #fff">
+                  Samson Trovis
+                </div>
+                <div class="body-sm" style="margin-top: 2px">
+                  Vorher: Veralteter Analogregler
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="vis-block vis-block-green">
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--g);
+                margin-bottom: 16px;
+              "
+            >
+              Nachweisbare Erfolge (EU-Projekt SPARCS)
+            </div>
+            <div class="sbar-wrap" id="fernSbars">
+              <div class="sbar-row">
+                <span class="sbar-lbl">Verbrauch</span>
+                <div class="sbar-track">
+                  <div
+                    class="sbar-fill sbar-fill-0"
+                    style="background: var(--g)"
+                    data-w="66"
+                  ></div>
+                </div>
+                <span class="sbar-pct">- 16,5%</span>
+              </div>
+              <p class="body-sm" style="margin-top: 10px">
+                Bereits nach 3 Monaten Laufzeit signifikante Reduktion des
+                CO2-Ausstoßes und messbar geringerer Anlagenverschleiß — ohne
+                Komforteinbußen für die Mieter.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Fallstudie — Fernwärme & Energiekosten</span>
+          <h2 class="h3" style="margin-bottom: 16px">
+            Aus dem blinden Fleck wird<br /><span style="color: #ba7517"
+              >ein intelligenter Copilot.</span
+            >
+          </h2>
+          <p class="body-lg" style="margin-bottom: 20px">
+            Im Rahmen des EU-Projektes SPARCS haben wir ein System der WSL
+            Wohnen & Service Leipzig GmbH modernisiert. Die aus dem Jahr 1994
+            stammende Anlage wies hohen Energieverbrauch auf und lief komplett
+            rein analog.
+          </p>
+          <p class="body-md">
+            Durch die Integration unserer GreenBox konnten Wärmemengenzähler-
+            und Temperaturdaten über eine Vodafone-API in die Cloud übermittelt
+            werden. Heute steuert der KI-basierte Heizungs-Copilot die Anlage
+            dynamisch unter Berücksichtigung von Wetter und Gebäudephysik — mit
+            dem Ergebnis massiv reduzierter Rücklauftemperaturen und Kosten.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 5 — SEKTORKOPPLUNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="case-sektor" class="case-section sektor-bg">
+      <div class="glow sektor-glow"></div>
+      <div class="case-split reveal">
+        <div>
+          <span class="eyebrow" style="color: var(--teal)"
+            >Sektorkopplung · PV + Wärmepumpe</span
+          >
+          <h2 class="h3" style="margin-bottom: 16px">
+            Wärmepumpe, PV<br />und Speicher —<br /><span class="accent"
+              >als ein Gehirn.</span
+            >
+          </h2>
+          <p class="body-lg" style="margin-bottom: 28px">
+            Wer diese Komponenten hat, aber keine KI-Steuerung, verschenkt die
+            Hälfte des Potenzials.
+          </p>
+          <div class="sektor-flow">
+            <div class="sf-node">
+              <div class="sf-icon">☀️</div>
+              <div class="sf-name">PV-Anlage</div>
+            </div>
+            <div class="sf-arrow">→</div>
+            <div class="sf-node">
+              <div class="sf-icon">🔋</div>
+              <div class="sf-name">Speicher</div>
+            </div>
+            <div class="sf-arrow">→</div>
+            <div class="sf-node">
+              <div class="sf-icon">🔥</div>
+              <div class="sf-name">Wärmepumpe</div>
+            </div>
+          </div>
+        </div>
+        <div class="case-visual">
+          <div
+            class="vis-block"
+            style="
+              background: rgba(0, 188, 164, 0.08);
+              border: 1px solid rgba(0, 188, 164, 0.25);
+              text-align: center;
+              padding: 28px;
+            "
+          >
+            <div
+              style="
+                font-size: 64px;
+                font-weight: 900;
+                color: var(--teal);
+                line-height: 1;
+              "
+            >
+              25<span style="font-size: 28px">%</span>
+            </div>
+            <div class="body-sm" style="margin-top: 8px">
+              Ø Einsparung<br />PV + Wärmepumpe
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 6 — ZUSAMMENARBEIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="collab">
+      <div
+        class="glow"
+        style="
+          --glow-c: rgba(58, 217, 159, 0.06);
+          width: 600px;
+          height: 600px;
+          top: -100px;
+          right: -100px;
+        "
+      ></div>
+      <div>
+        <span class="eyebrow reveal">Nicht Software — Partnerschaft</span>
+        <h2 class="h3 reveal reveal-d1" style="margin-bottom: 16px">
+          Wir arbeiten jeden Monat<br />aktiv mit Ihnen.
+        </h2>
+      </div>
+      <div class="collab-grid">
+        <div class="collab-card reveal reveal-d1">
+          <div class="collab-num">01</div>
+          <div class="collab-title">Installation</div>
+          <div class="collab-body">
+            Eigene Installateure. GreenBox + Multi-SIM — kein Internet von Ihnen
+            nötig.
+          </div>
+        </div>
+        <div class="collab-card reveal reveal-d2">
+          <div class="collab-num">02</div>
+          <div class="collab-title">Onboarding & CSM</div>
+          <div class="collab-body">
+            Persönlicher Ansprechpartner + Heizungsexperte. Software-Einführung.
+          </div>
+        </div>
+        <div class="collab-card reveal reveal-d3">
+          <div class="collab-num">03</div>
+          <div class="collab-title">Regelmäßige Optimierung</div>
+          <div class="collab-body">
+            Auto-Pilot optimiert täglich — wir besprechen die Ergebnisse.
+          </div>
+        </div>
+        <div class="collab-card reveal reveal-d4">
+          <div class="collab-num">04</div>
+          <div class="collab-title">Business Review</div>
+          <div class="collab-body">
+            Jährlich: Einsparungen schwarz auf weiß. CO₂-Bilanz.
+            Transformationspfad.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SECTION 7 — CTA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="cta">
+      <div class="glow cta-glow"></div>
+      <div class="cta-content reveal">
+        <span class="eyebrow">Was machen wir als nächstes?</span>
+        <h2 class="h3">Nächste Schritte.</h2>
+        <div class="cta-steps">
+          <div class="cta-step hi">
+            <div class="cta-step-n">1</div>
+            <div class="cta-step-t">Folgetermin buchen</div>
+            <div class="cta-step-b">
+              1 Stunde · mit Heizungsexperten · Software live sehen
+            </div>
+          </div>
+          <div class="cta-step">
+            <div class="cta-step-n">2</div>
+            <div class="cta-step-t">Wirtschaftlichkeit</div>
+            <div class="cta-step-b">
+              Einsparpotenzial für Ihren konkreten Bestand berechnen
+            </div>
+          </div>
+          <div class="cta-step">
+            <div class="cta-step-n">3</div>
+            <div class="cta-step-t">Angebot & Start</div>
+            <div class="cta-step-b">
+              Pilot mit Sonderkündigungsrecht nach 15 Monaten
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2D Script for Logic & Navigation -->
+    <script>
+      /* ── JOURNEY DATA (6 Stufen) ──────────────────────── */
+      const STAGES = [
+        {
+          label: "Früher",
+          sub: "Die unsichtbaren Kostenfallen",
+          feel: 'Die 30 Jahre alte Fernwärmeanlage ist eine Kostenfalle. Der rein analoge "Samson Trovis" heizt nicht nur ineffizient (hoher Arbeitspreis), er verursacht versteckte Kosten: Das Rücklauf-Rohr glüht heiß (>55°C) und verpufft Hitze zurück ins Netz, was oft zu Strafzahlungen führt. Ein unregulierter Morgen-Peak der Anschlussleistung (293 kW) loggt einen absurd hohen teuren Grundpreis für das ganze Jahr ein.',
+          items: [
+            {
+              c: "var(--alert)",
+              t: "Strafzahlung: Teure Rücklauf-Hitze geht ins Netz",
+            },
+            {
+              c: "var(--alert)",
+              t: "Hoher Grundpreis: Extreme ungesteuerte Lastspitzen",
+            },
+            {
+              c: "#94a3b8",
+              t: "Blindflug: Alles analog & keine Kostentransparenz",
+            },
+          ],
+        },
+        {
+          label: "Installation",
+          sub: "Minimalinvasiver Eingriff",
+          feel: "Anstatt die alte Anlage für zehntausende Euro herauszureißen, reicht ein smartes Upgrade. Eine kompakte GreenBox wird im Keller installiert und mit dem Alt-Regler verbunden. Über Funk (Vodafone-API) wachen die alten Wärmemengenzähler auf. Das Gebäude sendet erste Datenpakete – die Blackbox wird transparent.",
+          items: [
+            { c: "var(--g)", t: "Kompakte GreenBox übernimmt Kontrolle" },
+            { c: "var(--g)", t: "Plug & Play: Kabelverbindung zum Alt-Regler" },
+            {
+              c: "var(--g)",
+              t: "IoT vernetzt: Daten fließen nun verschlüsselt in die Cloud",
+            },
+          ],
+        },
+        {
+          label: "Danach",
+          sub: "Peak-Shifting & Effizienz",
+          feel: "Kontrolle übernommen: Der KI-Copilot regelt vorausschauend. Das Rücklauf-Rohr bleibt unter 55°C (kühl/blau) – das Warnschild für Strafen verschwindet. Vor allem aber wird Peak-Shifting aktiv: Die teuren Lastspitzen werden drastisch geglättet (minus 107 kW oder 36,5 %). Der Grundpreis sinkt radikal.",
+          items: [
+            {
+              c: "var(--cyan)",
+              t: "Strafen vermieden: Rücklauf ist vertragskonform abgekühlt",
+            },
+            {
+              c: "var(--g)",
+              t: "Peak-Shifting: 36,5 % weniger Anschlussleistung-Spitzen",
+            },
+            {
+              c: "var(--g)",
+              t: "Bewiesen: 16,5 % Senkung des absoluten Gesamt-Energieverbrauchs",
+            },
+          ],
+        },
+      ];
+
+      let selStage = 0;
+
+      function buildJourney() {
+        const snav = document.getElementById("snav");
+        STAGES.forEach((s, i) => {
+          const pill = document.createElement("button");
+          pill.className = "sb" + (i === 0 ? " on" : "");
+          pill.id = "sb" + i;
+          pill.innerHTML = `<span class="sb-d" style="color: ${s.items[0].c}"></span>${s.label}`;
+          pill.onclick = () => selectStage(i);
+          snav.appendChild(pill);
+        });
+      }
+
+      function selectStage(idx) {
+        selStage = idx;
+        const s = STAGES[idx];
+
+        /* Update Nav Buttons */
+        STAGES.forEach((_, i) => {
+          const sb = document.getElementById("sb" + i);
+          if (sb) sb.classList.toggle("on", i === idx);
+        });
+
+        /* Update Detail Panel */
+        const info = document.getElementById("jInfo");
+        info.classList.remove("show");
+
+        setTimeout(() => {
+          info.innerHTML = `
+      <div class="j-info-header">
+        <span class="j-info-badge">Stufe ${idx + 1} von 3</span>
+      </div>
+      <div>
+        <div class="j-info-name">${s.label}</div>
+        <div class="j-info-sub">${s.sub}</div>
+      </div>
+      <div class="j-info-feel">${s.feel}</div>
+      <div>
+        ${s.items
+          .map(
+            (it) => `
+          <div class="j-li" style="--dot-color: ${it.c}">${it.t}</div>
+        `,
+          )
+          .join("")}
+      </div>
+    `;
+          info.classList.add("show");
+        }, 150);
+
+        // Call the 3D Scene updater if available
+        if (window.goTo3DStage) {
+          window.goTo3DStage(idx);
+        }
+      }
+
+      /* ── SCROLL RAIL & NAV ───────────────────────── */
+      const sectionIds = [
+        "hero",
+        "journey",
+        "case-monitoring",
+        "case-fernwaerme",
+        "case-sektor",
+        "collab",
+        "cta",
+      ];
+      const rail = document.getElementById("scrollRail");
+      sectionIds.forEach((id, i) => {
+        const d = document.createElement("div");
+        d.className = "rail-dot";
+        d.id = "rd" + i;
+        d.title = id;
+        d.onclick = () =>
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        rail.appendChild(d);
+      });
+
+      const navLinks = document.querySelectorAll(".nav-link");
+      function scrollToSec(sel) {
+        document.querySelector(sel)?.scrollIntoView({ behavior: "smooth" });
+      }
+
+      const allSections = document.querySelectorAll("section[id]");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const id = e.target.id;
+              navLinks.forEach((l) =>
+                l.classList.toggle(
+                  "active",
+                  l.getAttribute("onclick")?.includes("'#" + id + "'"),
+                ),
+              );
+              sectionIds.forEach((sid, i) =>
+                document
+                  .getElementById("rd" + i)
+                  ?.classList.toggle("active", sid === id),
+              );
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      allSections.forEach((s) => io.observe(s));
+
+      /* reveal on scroll */
+      const revealIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("in");
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealIo.observe(el));
+
+      buildJourney();
+      selectStage(0);
+    </script>
+
+    <!-- 3D Three.js Integration -->
+    <script type="module">
+      import * as THREE from "three";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+      // Elements
+      const container = document.getElementById("canvas-container");
+      const dashUI = document.getElementById("dashboard-ui");
+      const stateAlarm = document.getElementById("state-alarm");
+      const stateOpt = document.getElementById("state-opt");
+      const stateFuture = document.getElementById("state-future");
+      const chartLine = document.getElementById("chart-line");
+      const chartArea = document.getElementById("chart-area");
+
+      // Chart Paths
+      const pathBad = "M0,20 Q10,25 20,35 T40,25 T60,35 T80,20 T100,30";
+      const pathBadArea =
+        "M0,20 Q10,25 20,35 T40,25 T60,35 T80,20 T100,30 L100,40 L0,40 Z";
+      const pathGood = "M0,20 Q15,18 30,20 T60,19 T100,20";
+      const pathGoodArea = "M0,20 Q15,18 30,20 T60,19 T100,20 L100,40 L0,40 Z";
+
+      let curSt = 0;
+
+      // Environment / Weather State
+      let currentEnv = {
+        sky: new THREE.Color(0x0f172a),
+        hemiIdty: 0.2,
+        sunIdty: 0.1,
+        sunColor: new THREE.Color(0x3b82f6),
+        snowCov: 0.0,
+        snowFall: 1.0,
+        cloudOp: 0.7,
+        groundColor: new THREE.Color(0x475569), // Dark ground at night
+      };
+
+      let envTarget = {
+        sky: new THREE.Color(0x0f172a),
+        hemiIdty: 0.2,
+        sunIdty: 0.1,
+        sunColor: new THREE.Color(0x3b82f6),
+        snowCov: 0.0,
+        snowFall: 1.0,
+        cloudOp: 0.7,
+        groundColor: new THREE.Color(0x475569),
+      };
+
+      const weatherData = [
+        { date: "Montag, 15. Januar", time: "18:00", temp: "-3 °C" },
+        { date: "Dienstag, 27. Februar", time: "10:30", temp: "1 °C" },
+        { date: "Freitag, 10. Mai", time: "09:15", temp: "11 °C" },
+      ];
+
+      window.goTo3DStage = function (i) {
+        curSt = i;
+
+        const wDate = document.getElementById("w-date");
+        if (wDate && weatherData[i]) {
+          wDate.innerText = weatherData[i].date;
+          document.getElementById("w-time").innerText = weatherData[i].time;
+          document.getElementById("w-temp").innerText = weatherData[i].temp;
+        }
+
+        const uiPenalty = document.getElementById("ui-penalty");
+        const uiPeak = document.getElementById("ui-peak");
+        const vgPeakBar = document.querySelector(".vg-peak-bar");
+        const vgVal = document.getElementById("vg-val");
+        const vgLabel = document.getElementById("vg-label");
+
+        // Dashboard Logik
+        dashUI.classList.remove("hide");
+        dashUI.classList.add("show");
+
+        if (i === 0) {
+          // 0: Status Quo
+          stateAlarm.classList.add("active");
+          stateOpt.classList.remove("active");
+          stateFuture.classList.remove("active");
+          chartLine.setAttribute("d", pathBad);
+          chartLine.style.stroke = "#ef4444";
+          chartArea.setAttribute("d", pathBadArea);
+          chartArea.style.fill = "rgba(239, 68, 68, 0.15)";
+
+          if (uiPenalty) uiPenalty.classList.remove("hide");
+          if (uiPenalty) uiPenalty.classList.add("show");
+
+          if (uiPeak) {
+            uiPeak.classList.remove("hide");
+            uiPeak.classList.add("show");
+            vgPeakBar.style.height = "100%";
+            vgPeakBar.style.background = "#ef4444";
+            vgVal.innerText = "293 kW";
+            vgVal.classList.add("red");
+            vgVal.classList.remove("green");
+            vgLabel.innerText = "PEAK";
+            vgLabel.style.color = "#ef4444";
+          }
+        } else if (i === 1) {
+          // 1: Installation
+          stateAlarm.classList.remove("active");
+          stateOpt.classList.add("active");
+          stateFuture.classList.remove("active");
+          chartLine.setAttribute("d", pathBad);
+          chartLine.style.stroke = "#0284c7";
+          chartArea.setAttribute("d", pathBadArea);
+          chartArea.style.fill = "rgba(2, 132, 199, 0.15)";
+
+          if (uiPenalty) uiPenalty.classList.remove("show");
+          if (uiPenalty) uiPenalty.classList.add("hide");
+          if (uiPeak) uiPeak.classList.remove("show");
+          if (uiPeak) uiPeak.classList.add("hide");
+        } else if (i === 2) {
+          // 2: Danach
+          stateAlarm.classList.remove("active");
+          stateOpt.classList.remove("active");
+          stateFuture.classList.add("active");
+          chartLine.setAttribute("d", pathGood);
+          chartLine.style.stroke = "#10b981";
+          chartArea.setAttribute("d", pathGoodArea);
+          chartArea.style.fill = "rgba(16, 185, 129, 0.15)";
+
+          if (uiPenalty) uiPenalty.classList.remove("show");
+          if (uiPenalty) uiPenalty.classList.add("hide");
+
+          if (uiPeak) {
+            uiPeak.classList.remove("hide");
+            uiPeak.classList.add("show");
+            vgPeakBar.style.height = "63%"; // 293 - 107 = 186 -> ~ 63% scale
+            vgPeakBar.style.background = "#10b981";
+            vgVal.innerText = "186 kW";
+            vgVal.classList.remove("red");
+            vgVal.classList.add("green");
+            vgLabel.innerText = "-107 kW PEAK-SHIFT";
+            vgLabel.style.color = "#10b981";
+          }
+        }
+
+        // Camera Logik
+        if (targetCamPos && CAM_TARGETS[i]) {
+          targetCamPos.copy(CAM_TARGETS[i].p);
+          targetCtrlLook.copy(CAM_TARGETS[i].l);
+          isAutoMoving = true;
+        }
+
+        // --- UMWELT & WETTER STEUERUNG (STATIC WINTER) ---
+        envTarget.sky.setHex(0x1e293b);
+        envTarget.hemiIdty = 0.5;
+        envTarget.sunIdty = 0.3;
+        envTarget.sunColor.setHex(0x60a5fa);
+        envTarget.snowCov = 0.6;
+        envTarget.snowFall = 0.05;
+        envTarget.cloudOp = 0.6;
+        envTarget.groundColor.setHex(0x475569);
+      };
+
+      /* --- THREE.JS SETUP --- */
+      const W = () => container.clientWidth;
+      const H = () => container.clientHeight;
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(W(), H());
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.insertBefore(renderer.domElement, container.firstChild);
+
+      const scene = new THREE.Scene();
+
+      scene.background = currentEnv.sky.clone();
+      scene.fog = new THREE.Fog(currentEnv.sky.getHex(), 15, 65);
+
+      const camera = new THREE.PerspectiveCamera(40, W() / H(), 0.1, 100);
+      let camPos = new THREE.Vector3(18, 10, 18);
+      let camLook = new THREE.Vector3(0, 4, 0);
+      camera.position.copy(camPos);
+      camera.lookAt(camLook);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.minDistance = 8;
+      controls.maxDistance = 35;
+      // ERLAUBT DEN BLICK UNTER DIE DECKE IM KELLER:
+      controls.maxPolarAngle = Math.PI / 2 + 0.25;
+      controls.target.copy(camLook);
+
+      /* --- LIGHTING --- */
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.9);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
+      sunLight.position.set(15, 25, 10);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.bias = -0.001;
+      scene.add(sunLight);
+
+      /* --- BUILDING MODEL --- */
+      const bG = new THREE.Group();
+      scene.add(bG);
+
+      const matWhiteWall = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        roughness: 0.9,
+      });
+      const matDarkBasement = new THREE.MeshStandardMaterial({
+        color: 0x475569,
+        roughness: 0.9,
+      });
+
+      const basementGrp = new THREE.Group();
+      bG.add(basementGrp);
+
+      const baseLeft = new THREE.Mesh(
+        new THREE.BoxGeometry(0.4, 2, 6.4),
+        matDarkBasement,
+      );
+      baseLeft.position.set(-3, 1, 0);
+      baseLeft.castShadow = true;
+      baseLeft.receiveShadow = true;
+      basementGrp.add(baseLeft);
+
+      const baseBack = new THREE.Mesh(
+        new THREE.BoxGeometry(6.4, 2, 0.4),
+        matDarkBasement,
+      );
+      baseBack.position.set(0, 1, -3);
+      baseBack.castShadow = true;
+      baseBack.receiveShadow = true;
+      basementGrp.add(baseBack);
+
+      // Keller Licht
+      const basementLight = new THREE.PointLight(0xffddaa, 0);
+      basementLight.position.set(-1, 1.8, -1.5);
+      basementLight.distance = 15;
+      basementGrp.add(basementLight);
+
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffeebb });
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 16, 16),
+        bulbMat,
+      );
+      bulb.position.copy(basementLight.position);
+      basementGrp.add(bulb);
+
+      const baseFloor = new THREE.Mesh(
+        new THREE.BoxGeometry(6.4, 0.2, 6.4),
+        matDarkBasement,
+      );
+      baseFloor.position.set(0, 0.1, 0);
+      baseFloor.receiveShadow = true;
+      basementGrp.add(baseFloor);
+
+      // Verdicker Block als Boden, damit man beim Hochblicken nicht "durch die Welt" fällt
+      const matSolidGround = new THREE.MeshStandardMaterial({
+        color: 0xe2e8f0,
+        roughness: 1.0,
+      });
+      const solidGround = new THREE.Mesh(
+        new THREE.CylinderGeometry(30, 30, 2.0, 64),
+        matSolidGround,
+      );
+      solidGround.position.y = -1.0; // Startet bei -0.2 und geht 2 tief
+      solidGround.receiveShadow = true;
+      scene.add(solidGround);
+
+      // Nachbarschaft
+      const neighborhoodGrp = new THREE.Group();
+      bG.add(neighborhoodGrp);
+
+      const roadMat = new THREE.MeshStandardMaterial({
+        color: 0x1f2937,
+        roughness: 0.8,
+      });
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(100, 10), roadMat);
+      road.rotation.x = -Math.PI / 2;
+      road.position.set(0, 0.01, 10);
+      road.receiveShadow = true;
+      neighborhoodGrp.add(road);
+
+      const walkMat = new THREE.MeshStandardMaterial({
+        color: 0x64748b,
+        roughness: 0.9,
+      });
+      const walk1 = new THREE.Mesh(new THREE.PlaneGeometry(100, 3), walkMat);
+      walk1.rotation.x = -Math.PI / 2;
+      walk1.position.set(0, 0.05, 3.5);
+      walk1.receiveShadow = true;
+      neighborhoodGrp.add(walk1);
+
+      const walk2 = new THREE.Mesh(new THREE.PlaneGeometry(100, 3), walkMat);
+      walk2.rotation.x = -Math.PI / 2;
+      walk2.position.set(0, 0.05, 16.5);
+      walk2.receiveShadow = true;
+      neighborhoodGrp.add(walk2);
+
+      const allNeighborWindows = [];
+      const streetLights = [];
+
+      function createNeighbor(x, z, w, d, h, f) {
+        const grp = new THREE.Group();
+        grp.position.set(x, 0, z);
+        const bMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          roughness: 0.9,
+        });
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bMat);
+        mesh.position.y = h / 2;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        grp.add(mesh);
+
+        const winMat = new THREE.MeshStandardMaterial({
+          color: 0x0f172a,
+          emissive: 0x000000,
+          roughness: 0.2,
+        });
+        for (let i = 0; i < f; i++) {
+          for (let wx = -w / 2 + 1; wx < w / 2 - 0.5; wx += 2) {
+            const wM = winMat.clone();
+            const m = new THREE.Mesh(
+              new THREE.BoxGeometry(1.0, 1.2, d + 0.1),
+              wM,
+            );
+            m.position.set(wx, i * 2.5 + 2.0, 0);
+            grp.add(m);
+            allNeighborWindows.push(wM);
+          }
+        }
+        const rMat = new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          roughness: 0.9,
+        });
+        const roof = new THREE.Mesh(
+          new THREE.BoxGeometry(w + 0.4, 0.4, d + 0.4),
+          rMat,
+        );
+        roof.position.y = h + 0.2;
+        grp.add(roof);
+        return grp;
+      }
+
+      [
+        { x: -15, z: 0, w: 8, d: 6, h: 9, f: 3 },
+        { x: -25, z: 0, w: 8, d: 6, h: 9, f: 3 },
+        { x: -15, z: 20, w: 8, d: 8, h: 12, f: 4 },
+        { x: -28, z: 20, w: 10, d: 8, h: 10, f: 3 },
+        { x: 18, z: -10, w: 8, d: 8, h: 12, f: 4 },
+        { x: 30, z: -10, w: 10, d: 8, h: 9, f: 3 },
+        { x: -10, z: -15, w: 8, d: 8, h: 12, f: 4 },
+        { x: 5, z: -15, w: 8, d: 8, h: 9, f: 3 },
+      ].forEach((n) =>
+        neighborhoodGrp.add(createNeighbor(n.x, n.z, n.w, n.d, n.h, n.f)),
+      );
+
+      // Parked cars
+      for (let x = -20; x <= 20; x += 8) {
+        if (Math.random() > 0.4 && Math.abs(x) > 5) {
+          // Leave space around house
+          const carGrp = new THREE.Group();
+          carGrp.position.set(x, 0.21, 6.5);
+          neighborhoodGrp.add(carGrp);
+
+          // add wheels so they don't look completely cubic
+          for (let i = 0; i < 4; i++) {
+            const wheel = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.2, 0.2, 0.1, 16),
+              new THREE.MeshStandardMaterial({ color: 0x111 }),
+            );
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(i % 2 === 0 ? -0.6 : 0.6, 0, i < 2 ? -0.5 : 0.5);
+            carGrp.add(wheel);
+          }
+
+          const carMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff * Math.random(),
+            roughness: 0.3,
+          });
+          const carMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(2, 0.5, 1.2),
+            carMat,
+          );
+          carMesh.position.set(0, 0.25, 0);
+          carMesh.castShadow = true;
+          carGrp.add(carMesh);
+
+          const roofMat = new THREE.MeshStandardMaterial({
+            color: 0x111111,
+            roughness: 0.1,
+          });
+          const roofMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.2, 0.4, 1.0),
+            roofMat,
+          );
+          roofMesh.position.set(-0.2, 0.7, 0);
+          carGrp.add(roofMesh);
+        }
+      }
+
+      for (let x = -25; x <= 25; x += 15) {
+        const slGrp = new THREE.Group();
+        slGrp.position.set(x, 0.05, 4.5);
+        neighborhoodGrp.add(slGrp);
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.1, 4),
+          new THREE.MeshStandardMaterial({ color: 0x333333 }),
+        );
+        pole.position.y = 2;
+        slGrp.add(pole);
+        const sLight = new THREE.PointLight(0xffddaa, 0);
+        sLight.position.set(0, 3.8, 0.5);
+        sLight.distance = 15;
+        slGrp.add(sLight);
+        const sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.1),
+          new THREE.MeshBasicMaterial({ color: 0x111111 }),
+        );
+        sphere.position.set(0, 3.9, 0.5);
+        slGrp.add(sphere);
+        streetLights.push({ light: sLight, mesh: sphere });
+      }
+
+      const buildingGeo = new THREE.BoxGeometry(6.4, 8, 6.4);
+      const building = new THREE.Mesh(buildingGeo, matWhiteWall);
+      building.position.set(0, 6, 0);
+      building.castShadow = true;
+      building.receiveShadow = true;
+      bG.add(building);
+
+      const roofTop = new THREE.Mesh(
+        new THREE.BoxGeometry(6.8, 0.2, 6.8),
+        matDarkBasement,
+      );
+      roofTop.position.set(0, 10.1, 0);
+      roofTop.castShadow = true;
+      bG.add(roofTop);
+
+      /* --- WETTER ELEMENTE (Schnee & Wolken) --- */
+      const snowRoofMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.9,
+        transparent: true,
+        opacity: 0,
+      });
+      const snowRoof = new THREE.Mesh(
+        new THREE.BoxGeometry(6.6, 0.2, 6.6),
+        snowRoofMat,
+      );
+      snowRoof.position.set(0, 10.21, 0); // Leicht über dem Dach
+      snowRoof.castShadow = true;
+      snowRoof.receiveShadow = true;
+      bG.add(snowRoof);
+
+      const cloudGrp = new THREE.Group();
+      bG.add(cloudGrp);
+      const cloudMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 1,
+        transparent: true,
+        opacity: 0,
+      });
+      const clouds = [];
+      for (let i = 0; i < 8; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.5, 16, 16),
+          cloudMat,
+        );
+        mesh.position.set(
+          (Math.random() - 0.5) * 40,
+          14 + Math.random() * 4,
+          -10 + (Math.random() - 0.5) * 20,
+        );
+        mesh.scale.set(2 + Math.random() * 2, 1, 1.5 + Math.random() * 1.5);
+        cloudGrp.add(mesh);
+        clouds.push({ mesh: mesh, speed: 0.1 + Math.random() * 0.2 });
+      }
+
+      const snowCount = 1200;
+      const snowGeo = new THREE.BufferGeometry();
+      const snowPos = new Float32Array(snowCount * 3);
+      const snowVel = new Float32Array(snowCount);
+      for (let i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 40; // x
+        snowPos[i * 3 + 1] = Math.random() * 25; // y
+        snowPos[i * 3 + 2] = (Math.random() - 0.5) * 40; // z
+        snowVel[i] = 2.0 + Math.random() * 2.5; // speed
+      }
+      snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
+      snowGeo.setAttribute("velocity", new THREE.BufferAttribute(snowVel, 1));
+      const snowMaterial = new THREE.PointsMaterial({
+        color: 0xffffff,
+        size: 0.12,
+        transparent: true,
+        opacity: 0,
+      });
+      const snowSystem = new THREE.Points(snowGeo, snowMaterial);
+      bG.add(snowSystem);
+
+      const windows = [];
+      const matWindowOff = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        emissive: 0x000000,
+        roughness: 0.2,
+      });
+      const matWindowFrame = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        roughness: 0.9,
+      });
+
+      const frameGeo = new THREE.BoxGeometry(1.2, 1.4, 0.1);
+      const paneGeo = new THREE.BoxGeometry(1.0, 1.2, 0.12);
+
+      for (let floor = 0; floor < 4; floor++) {
+        for (let x = -1.8; x <= 1.8; x += 1.8) {
+          const wGroupF = new THREE.Group();
+          wGroupF.position.set(x, 3.2 + floor * 2, 3.2);
+          const frameF = new THREE.Mesh(frameGeo, matWindowFrame);
+          const paneF = new THREE.Mesh(paneGeo, matWindowOff.clone());
+          wGroupF.add(frameF);
+          wGroupF.add(paneF);
+          bG.add(wGroupF);
+          windows.push({ mesh: paneF, floor: floor });
+
+          const wGroupR = new THREE.Group();
+          wGroupR.rotation.y = Math.PI / 2;
+          wGroupR.position.set(3.2, 3.2 + floor * 2, x);
+          const frameR = new THREE.Mesh(frameGeo, matWindowFrame);
+          const paneR = new THREE.Mesh(paneGeo, matWindowOff.clone());
+          wGroupR.add(frameR);
+          wGroupR.add(paneR);
+          bG.add(wGroupR);
+          windows.push({ mesh: paneR, floor: floor });
+        }
+      }
+
+      /* --- 5. HEIZUNGSKELLER NEU (FERNWÄRME) --- */
+      const matBoilerMetal = new THREE.MeshStandardMaterial({
+        color: 0xa1a1aa,
+        metalness: 0.6,
+        roughness: 0.4,
+      });
+      const matBoilerDark = new THREE.MeshStandardMaterial({
+        color: 0x27272a,
+        metalness: 0.8,
+        roughness: 0.2,
+      });
+      const matPipe = new THREE.MeshStandardMaterial({
+        color: 0x333,
+        emissive: new THREE.Color(0xef4444),
+        emissiveIntensity: 0.8,
+      });
+
+      // Samson Trovis Analog Controller
+      const trovisMat = new THREE.MeshStandardMaterial({
+        color: 0x9ca3af,
+        roughness: 0.6,
+        metalness: 0.1,
+      });
+      const trovis = new THREE.Mesh(
+        new THREE.BoxGeometry(0.4, 0.5, 0.1),
+        trovisMat,
+      );
+      trovis.position.set(-1.0, 1.8, -2.8);
+      trovis.castShadow = true;
+      basementGrp.add(trovis);
+      const dial = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16),
+        new THREE.MeshStandardMaterial({ color: 0x333333 }),
+      );
+      dial.rotation.x = Math.PI / 2;
+      dial.position.set(0, -0.1, 0.06);
+      trovis.add(dial);
+
+      // Plattenwärmetauscher (Heat Exchanger)
+      const heMat = new THREE.MeshStandardMaterial({
+        color: 0xe5e7eb,
+        roughness: 0.3,
+        metalness: 0.8,
+      });
+      const heMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 1.4, 0.6),
+        heMat,
+      );
+      heMesh.position.set(-2.0, 1.0, -2.5);
+      heMesh.castShadow = true;
+      basementGrp.add(heMesh);
+      for (let i = -0.3; i <= 0.3; i += 0.05) {
+        const slat = new THREE.Mesh(
+          new THREE.BoxGeometry(0.82, 1.38, 0.02),
+          new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.9 }),
+        );
+        slat.position.z = i;
+        heMesh.add(slat);
+      }
+
+      const dynamicPipes = [];
+
+      function createWallPipe(points, radius = 0.04, matColor = 0xef4444) {
+        const path = new THREE.CurvePath();
+        for (let i = 0; i < points.length - 1; i++) {
+          path.add(new THREE.LineCurve3(points[i], points[i + 1]));
+        }
+        const geo = new THREE.TubeGeometry(path, 64, radius, 8, false);
+        const instMat = new THREE.MeshStandardMaterial({
+          color: 0x333,
+          emissive: matColor,
+          emissiveIntensity: 0.8,
+        });
+        const mesh = new THREE.Mesh(geo, instMat);
+        mesh.castShadow = true;
+        basementGrp.add(mesh);
+        dynamicPipes.push(mesh);
+        return mesh;
+      }
+
+      const pipePrimVor = createWallPipe(
+        [
+          new THREE.Vector3(-2.8, 0.0, -2.5),
+          new THREE.Vector3(-2.8, 1.5, -2.5),
+          new THREE.Vector3(-2.3, 1.5, -2.5),
+        ],
+        0.06,
+        0xef4444,
+      );
+
+      const pipePrimRuck = createWallPipe(
+        [
+          new THREE.Vector3(-2.3, 0.5, -2.5),
+          new THREE.Vector3(-2.6, 0.5, -2.5),
+          new THREE.Vector3(-2.6, 0.0, -2.5),
+        ],
+        0.06,
+        0xef4444,
+      );
+
+      const pipeSecVor = createWallPipe(
+        [
+          new THREE.Vector3(-1.7, 1.5, -2.5),
+          new THREE.Vector3(-0.5, 1.5, -2.5),
+          new THREE.Vector3(-0.5, 3.5, -2.5),
+        ],
+        0.04,
+        0xef4444,
+      );
+
+      const pipeSecRuck = createWallPipe(
+        [
+          new THREE.Vector3(-0.8, 3.5, -2.5),
+          new THREE.Vector3(-0.8, 0.5, -2.5),
+          new THREE.Vector3(-1.7, 0.5, -2.5),
+        ],
+        0.04,
+        0x0ea5e9,
+      );
+
+      // GREENBOX (Zentriert neben Trovis) - Initial versteckt!
+      const gBoxGrp = new THREE.Group();
+      gBoxGrp.position.set(-0.4, 1.8, -2.8);
+      gBoxGrp.scale.set(0.01, 0.01, 0.01);
+      basementGrp.add(gBoxGrp);
+
+      const hexGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.08, 6);
+      const gBoxMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: new THREE.Color(0x3ad99f),
+        emissiveIntensity: 0,
+      });
+      const gBox = new THREE.Mesh(hexGeo, gBoxMat);
+      gBox.rotation.x = Math.PI / 2;
+      gBox.rotation.z = Math.PI / 6;
+      gBoxGrp.add(gBox);
+
+      const cableGeo = new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.8, 1.8, -2.75),
+          new THREE.Vector3(-0.6, 1.7, -2.75),
+          new THREE.Vector3(-0.4, 1.8, -2.75),
+        ]),
+        16,
+        0.01,
+        8,
+        false,
+      );
+      const cableMesh = new THREE.Mesh(
+        cableGeo,
+        new THREE.MeshStandardMaterial({ color: 0x111111 }),
+      );
+      cableMesh.visible = false;
+      basementGrp.add(cableMesh);
+
+      const sensorsGrp = new THREE.Group();
+      sensorsGrp.visible = false;
+      basementGrp.add(sensorsGrp);
+      const sensorMat = new THREE.MeshStandardMaterial({
+        color: 0x111,
+        emissive: new THREE.Color(0x3ad99f),
+        emissiveIntensity: 0,
+      });
+      for (let i = 0; i < 2; i++) {
+        const sensor = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, 0.12, 0.12),
+          sensorMat,
+        );
+        sensor.position.set(-1.7 - i * 0.6, 1.6 - i * 1.1, -2.5); // At Heat Exchanger and return pipe
+        sensorsGrp.add(sensor);
+      }
+
+      /* --- 6. SEKTORKOPPLUNG --- */
+      const futureGrp = new THREE.Group();
+      futureGrp.visible = false;
+      bG.add(futureGrp);
+
+      const pvMat = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        roughness: 0.2,
+        metalness: 0.8,
+      });
+      for (let x = -1.8; x <= 1.8; x += 1.8) {
+        for (let z = -0.8; z <= 1.8; z += 1.3) {
+          const pv = new THREE.Mesh(
+            new THREE.BoxGeometry(1.4, 0.05, 0.8),
+            pvMat,
+          );
+          pv.position.set(x, 10.25, z);
+          pv.rotation.x = -0.15;
+          futureGrp.add(pv);
+        }
+      }
+
+      const hpBody = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6, 1.8, 1.0),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }),
+      );
+      hpBody.position.set(-2.5, 0.9, 4.0);
+      hpBody.castShadow = true;
+      futureGrp.add(hpBody);
+
+      const hpFanMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        emissive: new THREE.Color(0x06b6d4),
+        emissiveIntensity: 0.8,
+      });
+      const hpFan1 = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.4, 0.4, 0.05, 16),
+        hpFanMat,
+      );
+      hpFan1.position.set(-2.0, 1.3, 4.51);
+      hpFan1.rotation.x = Math.PI / 2;
+      futureGrp.add(hpFan1);
+      const hpFan2 = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.4, 0.4, 0.05, 16),
+        hpFanMat,
+      );
+      hpFan2.position.set(-2.0, 0.5, 4.51);
+      hpFan2.rotation.x = Math.PI / 2;
+      futureGrp.add(hpFan2);
+
+      const carGrp = new THREE.Group();
+      carGrp.position.set(2.0, 0.21, 5.5);
+      carGrp.rotation.y = -Math.PI / 6;
+      futureGrp.add(carGrp);
+
+      const matCarBody = new THREE.MeshStandardMaterial({
+        color: 0x3b82f6,
+        roughness: 0.3,
+        metalness: 0.4,
+      });
+      const matCarGlass = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        roughness: 0.1,
+        metalness: 0.8,
+      });
+      const carChassis = new THREE.Mesh(
+        new THREE.BoxGeometry(2.0, 0.5, 1.0),
+        matCarBody,
+      );
+      carChassis.position.y = 0.25;
+      carChassis.castShadow = true;
+      carGrp.add(carChassis);
+      const carCabin = new THREE.Mesh(
+        new THREE.BoxGeometry(1.2, 0.4, 0.9),
+        matCarGlass,
+      );
+      carCabin.position.set(-0.2, 0.7, 0);
+      carGrp.add(carCabin);
+      for (let i = 0; i < 4; i++) {
+        const wheel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.2, 0.2, 0.1, 16),
+          new THREE.MeshStandardMaterial({ color: 0x111 }),
+        );
+        wheel.rotation.x = Math.PI / 2;
+        wheel.position.set(i % 2 === 0 ? -0.6 : 0.6, 0, i < 2 ? -0.5 : 0.5);
+        carGrp.add(wheel);
+      }
+
+      const charger = new THREE.Mesh(
+        new THREE.BoxGeometry(0.3, 1.2, 0.3),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }),
+      );
+      charger.position.set(2.0, 0.6, 3.5);
+      charger.castShadow = true;
+      futureGrp.add(charger);
+
+      const battery = new THREE.Mesh(
+        new THREE.BoxGeometry(1.0, 1.5, 0.6),
+        new THREE.MeshStandardMaterial({ color: 0x334155 }),
+      );
+      battery.position.set(-1.8, 0.85, -2.5);
+      futureGrp.add(battery);
+
+      /* --- 7. EFFEKTE: Wellen, Rauch & Partikel --- */
+      const waveGrp = new THREE.Group();
+      waveGrp.position.set(0, 10.5, 0);
+      waveGrp.visible = false;
+      bG.add(waveGrp);
+
+      const waveMat = new THREE.MeshBasicMaterial({
+        color: 0x3ad99f,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+      });
+      const waves = [];
+      for (let i = 0; i < 2; i++) {
+        const wGeo = new THREE.TorusGeometry(1, 0.015, 8, 48);
+        const w = new THREE.Mesh(wGeo, waveMat.clone());
+        w.rotation.x = Math.PI / 2;
+        waveGrp.add(w);
+        waves.push({ mesh: w, phase: i * 0.5 });
+      }
+
+      const smokeCount = 80;
+      const smokeGeo = new THREE.BufferGeometry();
+      const smokePos = new Float32Array(smokeCount * 3);
+      const smokeLife = new Float32Array(smokeCount);
+
+      for (let i = 0; i < smokeCount; i++) {
+        smokePos[i * 3] = (Math.random() - 0.5) * 1.0;
+        smokePos[i * 3 + 1] = 10.6 + Math.random() * 4.0;
+        smokePos[i * 3 + 2] = -1.5 + (Math.random() - 0.5) * 1.0;
+        smokeLife[i] = Math.random();
+      }
+      smokeGeo.setAttribute("position", new THREE.BufferAttribute(smokePos, 3));
+      smokeGeo.setAttribute("life", new THREE.BufferAttribute(smokeLife, 1));
+
+      const smokeMat = new THREE.PointsMaterial({
+        color: 0xef4444,
+        size: 0.8,
+        transparent: true,
+        opacity: 0.6,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const smokeGrp = new THREE.Points(smokeGeo, smokeMat);
+      bG.add(smokeGrp);
+
+      // Datenflüsse Zukunft (INITIAL UNSICHTBAR!)
+      const particlesGrp = new THREE.Group();
+      bG.add(particlesGrp);
+
+      function createFlow(start, end, count, colorHex) {
+        const geo = new THREE.BufferGeometry();
+        const pos = new Float32Array(count * 3);
+        const phases = [];
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = start.x;
+          pos[i * 3 + 1] = start.y;
+          pos[i * 3 + 2] = start.z;
+          phases.push(i / count);
+        }
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        const mat = new THREE.PointsMaterial({
+          color: colorHex,
+          size: 0.15,
+          transparent: true,
+          opacity: 0.8,
+        });
+        const points = new THREE.Points(geo, mat);
+        points.visible = false;
+        particlesGrp.add(points);
+        return { points, phases, start, end, active: false };
+      }
+
+      const flowSolarToBat = createFlow(
+        new THREE.Vector3(-1.8, 10.2, -2.5),
+        new THREE.Vector3(-1.8, 0.85, -2.5),
+        25,
+        0x06b6d4,
+      );
+      const flowBatToCar = createFlow(
+        new THREE.Vector3(-1.8, 0.85, -2.5),
+        new THREE.Vector3(2.0, 0.4, 5.5),
+        20,
+        0x06b6d4,
+      );
+      const flowWPToBuild = createFlow(
+        new THREE.Vector3(-2.5, 0.9, 4.0),
+        new THREE.Vector3(-1.0, 1.0, 2.0),
+        15,
+        0x06b6d4,
+      );
+      const flows = [flowSolarToBat, flowBatToCar, flowWPToBuild];
+
+      function updateFlows() {
+        flows.forEach((f) => {
+          f.points.visible = f.active;
+          if (!f.active) return;
+          const pos = f.points.geometry.attributes.position.array;
+          for (let i = 0; i < f.phases.length; i++) {
+            f.phases[i] += 0.01;
+            if (f.phases[i] > 1) f.phases[i] = 0;
+            const t = f.phases[i];
+            pos[i * 3] = f.start.x + (f.end.x - f.start.x) * t;
+            pos[i * 3 + 1] =
+              f.start.y +
+              (f.end.y - f.start.y) * t +
+              Math.sin(t * Math.PI) * 0.5;
+            pos[i * 3 + 2] = f.start.z + (f.end.z - f.start.z) * t;
+          }
+          f.points.geometry.attributes.position.needsUpdate = true;
+        });
+      }
+
+      /* --- 8. ANIMATION LOGIC (6 Stufen) --- */
+      const CAM_TARGETS = [
+        {
+          p: new THREE.Vector3(2.5, 2.0, 7),
+          l: new THREE.Vector3(-1, 1.5, -2),
+        }, // 0: Status Quo (Keller Übersicht)
+        {
+          p: new THREE.Vector3(0.5, 2.5, 4.5),
+          l: new THREE.Vector3(-1.0, 1.8, -2),
+        }, // 1: Installation (Nahaufnahme GreenBox & Regler)
+        {
+          p: new THREE.Vector3(2.5, 1.5, 6),
+          l: new THREE.Vector3(-1.5, 1.0, -2),
+        }, // 2: Danach (Fokus auf blaues Rücklaufrohr)
+      ];
+
+      let isAutoMoving = false;
+      let targetCamPos = CAM_TARGETS[0].p.clone();
+      let targetCtrlLook = CAM_TARGETS[0].l.clone();
+
+      controls.addEventListener("start", () => {
+        isAutoMoving = false;
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const time = clock.getElapsedTime();
+
+        if (isAutoMoving) {
+          camera.position.lerp(targetCamPos, 3.0 * dt);
+          controls.target.lerp(targetCtrlLook, 3.0 * dt);
+          if (camera.position.distanceTo(targetCamPos) < 0.1)
+            isAutoMoving = false;
+        }
+        controls.update();
+
+        // --- UMWELT ANIMATION ---
+        currentEnv.sky.lerp(envTarget.sky, dt * 1.5);
+        currentEnv.hemiIdty +=
+          (envTarget.hemiIdty - currentEnv.hemiIdty) * dt * 1.5;
+        currentEnv.sunIdty +=
+          (envTarget.sunIdty - currentEnv.sunIdty) * dt * 1.5;
+        currentEnv.sunColor.lerp(envTarget.sunColor, dt * 1.5);
+        currentEnv.snowCov +=
+          (envTarget.snowCov - currentEnv.snowCov) * dt * 1.5;
+        currentEnv.snowFall +=
+          (envTarget.snowFall - currentEnv.snowFall) * dt * 1.5;
+        currentEnv.cloudOp +=
+          (envTarget.cloudOp - currentEnv.cloudOp) * dt * 1.5;
+        currentEnv.groundColor.lerp(envTarget.groundColor, dt * 1.5);
+
+        scene.background.copy(currentEnv.sky);
+        scene.fog.color.copy(currentEnv.sky);
+
+        hemiLight.intensity = currentEnv.hemiIdty;
+        sunLight.intensity = currentEnv.sunIdty;
+        sunLight.color.copy(currentEnv.sunColor);
+
+        const hex = envTarget.sky.getHex();
+        const isNight = hex === 0x0f172a || hex === 0x1e293b;
+
+        const targetBasementIntensity = curSt <= 3 ? 2.5 : 0;
+        basementLight.intensity +=
+          (targetBasementIntensity - basementLight.intensity) * dt * 2;
+
+        streetLights.forEach((sl) => {
+          const target = isNight ? 1.5 : 0;
+          sl.light.intensity += (target - sl.light.intensity) * dt * 2;
+          sl.mesh.material.color.lerp(
+            new THREE.Color(isNight ? 0xffddaa : 0x111111),
+            dt * 2,
+          );
+        });
+
+        allNeighborWindows.forEach((wM, idx) => {
+          // Only light up ~60% of windows at random. Let's use idx % 3 to pick some.
+          const shouldLight = isNight && idx % 3 !== 0;
+          const targetCol = shouldLight
+            ? new THREE.Color(0xf59e0b)
+            : new THREE.Color(0x0f172a);
+          const targetInt = shouldLight ? 0.6 : 0.0;
+          wM.emissive.lerp(targetCol, dt * 2);
+          wM.emissiveIntensity += (targetInt - wM.emissiveIntensity) * dt * 2;
+        });
+
+        matSolidGround.color.copy(currentEnv.groundColor);
+
+        snowRoofMat.opacity = currentEnv.snowCov;
+        snowRoof.visible = currentEnv.snowCov > 0.01;
+
+        cloudMat.opacity = currentEnv.cloudOp;
+        cloudGrp.visible = currentEnv.cloudOp > 0.01;
+        if (cloudGrp.visible) {
+          clouds.forEach((c) => {
+            c.mesh.position.x += c.speed * dt;
+            if (c.mesh.position.x > 25) c.mesh.position.x = -25;
+          });
+        }
+
+        snowMaterial.opacity = currentEnv.snowFall * 0.8;
+        snowSystem.visible = currentEnv.snowFall > 0.01;
+        if (snowSystem.visible) {
+          const wind = Math.sin(time * 0.5) * 2;
+          const p = snowGeo.attributes.position.array;
+          const v = snowGeo.attributes.velocity.array;
+          for (let i = 0; i < snowCount; i++) {
+            p[i * 3 + 1] -= v[i] * dt;
+            p[i * 3] -= wind * dt;
+            p[i * 3 + 2] -= wind * 0.3 * dt;
+            if (p[i * 3 + 1] < 0) {
+              p[i * 3 + 1] = 25;
+              p[i * 3] = (Math.random() - 0.5) * 40;
+              p[i * 3 + 2] = (Math.random() - 0.5) * 40;
+            }
+          }
+          snowGeo.attributes.position.needsUpdate = true;
+        }
+
+        // Rauch (Ineffizienz) aktiv in Stufen 0, 1, 2, 3
+        if (curSt <= 3) {
+          smokeGrp.visible = true;
+          smokeMat.color.setHex(curSt <= 2 ? 0xef4444 : 0xf59e0b);
+
+          const pos = smokeGeo.attributes.position.array;
+          const life = smokeGeo.attributes.life.array;
+          for (let i = 0; i < smokeCount; i++) {
+            life[i] += dt * 0.4;
+            if (life[i] > 1.0) {
+              life[i] = 0;
+              pos[i * 3] = (Math.random() - 0.5) * 0.4;
+              pos[i * 3 + 1] = 10.6;
+              pos[i * 3 + 2] = -1.5 + (Math.random() - 0.5) * 0.4;
+            }
+            pos[i * 3 + 1] += dt * 2.0;
+            pos[i * 3] += Math.sin(time * 2 + i) * dt * 0.5;
+            pos[i * 3 + 2] += Math.cos(time * 1.5 + i) * dt * 0.5;
+          }
+          smokeGeo.attributes.position.needsUpdate = true;
+          smokeGeo.attributes.life.needsUpdate = true;
+        } else {
+          smokeGrp.visible = false;
+        }
+
+        // --- STORYTELLING LOGIC ---
+
+        if (curSt === 0) {
+          // 0. STATUS QUO (Früher)
+          pipePrimVor.material.emissive.setHex(0xef4444);
+          pipePrimVor.material.emissiveIntensity =
+            0.5 + Math.sin(time * 8) * 0.5;
+          pipePrimRuck.material.emissive.setHex(0xf97316);
+          pipePrimRuck.material.emissiveIntensity = 0.8;
+          pipeSecVor.material.emissive.setHex(0xef4444);
+          pipeSecRuck.material.emissive.setHex(0x0ea5e9);
+
+          // Greenbox verstecken
+          gBoxGrp.visible = false;
+          cableMesh.visible = false;
+          gBoxGrp.scale.set(0.01, 0.01, 0.01);
+          sensorsGrp.visible = false;
+          sensorMat.emissiveIntensity = 0;
+          waveGrp.visible = false;
+
+          windows.forEach((w) => {
+            w.mesh.material.emissive.lerp(new THREE.Color(0xf59e0b), 0.1);
+            w.mesh.material.emissiveIntensity = 0.8;
+          });
+        } else if (curSt === 1) {
+          // 1. INSTALLATION
+          pipePrimVor.material.emissive.setHex(0xef4444);
+          pipePrimVor.material.emissiveIntensity = 0.8;
+          pipePrimRuck.material.emissive.setHex(0xf97316);
+          pipePrimRuck.material.emissiveIntensity = 0.8;
+          pipeSecVor.material.emissive.setHex(0xef4444);
+          pipeSecRuck.material.emissive.setHex(0x0ea5e9);
+
+          gBoxGrp.visible = true;
+          gBoxGrp.scale.lerp(new THREE.Vector3(1, 1, 1), 0.08);
+          gBoxMat.emissiveIntensity = 0.4 + Math.sin(time * 4) * 0.2;
+
+          if (gBoxGrp.scale.x > 0.5) {
+            cableMesh.visible = true;
+            sensorsGrp.visible = true;
+            sensorMat.emissiveIntensity +=
+              (1.0 - sensorMat.emissiveIntensity) * 0.1;
+          }
+
+          waveGrp.visible = false;
+
+          windows.forEach((w) => {
+            w.mesh.material.emissive.lerp(new THREE.Color(0xf59e0b), 0.1);
+            w.mesh.material.emissiveIntensity = 0.8;
+          });
+        } else if (curSt === 2) {
+          // 2. DANACH (Optimiert)
+          pipePrimVor.material.emissive.setHex(0xef4444);
+          pipePrimVor.material.emissiveIntensity = 1.0;
+
+          // RÜCKLAUF IST JETZT BLAU UND KÜHL!
+          pipePrimRuck.material.emissive.lerp(new THREE.Color(0x0ea5e9), 0.05);
+          pipePrimRuck.material.emissiveIntensity =
+            0.8 + Math.sin(time * 2) * 0.2;
+
+          pipeSecVor.material.emissive.setHex(0xef4444);
+          pipeSecRuck.material.emissive.setHex(0x0ea5e9);
+
+          gBoxGrp.scale.set(1, 1, 1);
+          gBoxGrp.visible = true;
+          cableMesh.visible = true;
+          gBoxMat.emissiveIntensity = 1.0;
+          sensorsGrp.visible = true;
+          sensorMat.emissiveIntensity = 1.0;
+
+          waveGrp.visible = true;
+          waves.forEach((w) => {
+            w.phase += 0.3 * dt;
+            if (w.phase > 1) w.phase = 0;
+            const scale = 1 + w.phase * 4;
+            w.mesh.scale.set(scale, scale, scale);
+            if (w.phase < 0.2) w.mesh.material.opacity = w.phase * 5 * 0.4;
+            else w.mesh.material.opacity = (1 - (w.phase - 0.2) / 0.8) * 0.4;
+          });
+
+          windows.forEach((w, i) => {
+            w.mesh.material.emissive.lerp(new THREE.Color(0xf59e0b), 0.05);
+            w.mesh.material.emissiveIntensity =
+              0.8 + Math.sin(time * 0.5 + i) * 0.15;
+          });
+        }
+
+        if (curSt !== 5 && futureGrp.visible) {
+          futureGrp.visible = false;
+        }
+
+        updateFlows();
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = W() / H();
+        camera.updateProjectionMatrix();
+        renderer.setSize(W(), H());
+      });
+
+      setTimeout(animate, 100);
+    </script>
+  </body>
+</html>
